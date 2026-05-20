@@ -125,7 +125,7 @@ namespace Smart_Library_Management_System
 
             con.Open();
 
-            // 🔥 FIRST: Book title Books table se lo
+            //  Get book titles form book table
             string q1 = "SELECT BookTitle FROM Books WHERE BookID=@id";
 
             SQLiteCommand cmd1 = new SQLiteCommand(q1, con);
@@ -141,7 +141,7 @@ namespace Smart_Library_Management_System
 
             dr1.Close();
 
-            // 🔥 SECOND: Student & dates IssueBooks se lo
+            // Get Student & dates From IssuedBooks 
             string q2 =
                 "SELECT StudentName, IssueDate, DueDate " +
                 "FROM IssuedBooks WHERE BookID=@id";

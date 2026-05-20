@@ -52,7 +52,7 @@ namespace Smart_Library_Management_System
                     DataTable dt = new DataTable();
                     da.Fill(dt);
 
-                    // ✅ These 3 lines fix the duplicate columns
+                    // These lines fix the duplicate columns
                     dgvRecords.DataSource = null;
                     dgvRecords.Columns.Clear();
                     dgvRecords.DataSource = dt;
@@ -62,7 +62,7 @@ namespace Smart_Library_Management_System
 
         private void btnRefresh_Click(object sender, EventArgs e)
         {
-            // ✅ Actually refresh the grid
+            // Actually refresh the grid
             dgvRecords.DataSource = null;
             dgvRecords.Columns.Clear();
             btnShow_Click(sender, e); // reuse show logic
@@ -70,7 +70,7 @@ namespace Smart_Library_Management_System
 
         private void btnViewAllRecords_Click(object sender, EventArgs e)
         {
-            // ✅ Auto select All Records and show
+            // Auto select All Records and show
             cmbRecords.Text = "All Records";
             btnShow_Click(sender, e);
         }

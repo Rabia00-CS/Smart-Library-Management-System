@@ -13,7 +13,7 @@ namespace Smart_Library_Management_System
 {
     public partial class IssueForm : Form
     {
-        // ✅ One connection string, used everywhere
+        //  One connection string, used everywhere
         private string connectionString = @"Data Source=Database\LibraryDB.db;Version=3;";
 
         public IssueForm()
@@ -23,7 +23,7 @@ namespace Smart_Library_Management_System
 
         private void IssueForm_Load(object sender, EventArgs e)
         {
-            // ✅ using block — auto closes connection
+            //  using block — auto closes connection
             using (SQLiteConnection con = new SQLiteConnection(connectionString))
             {
                 con.Open();
@@ -36,8 +36,8 @@ namespace Smart_Library_Management_System
                     {
                         cmbBookID.Items.Add(dr["BookID"].ToString());
                     }
-                } // ✅ reader and command auto closed
-            } // ✅ connection auto closed
+                } //  reader and command auto closed
+            } //  connection auto closed
 
             dtDueDate.Value = DateTime.Now.AddDays(7);
         }
@@ -46,7 +46,7 @@ namespace Smart_Library_Management_System
         {
             if (cmbBookID.Text == "") return;
 
-            // ✅ Fixed: was closing connection BEFORE reading — now read first, then auto close
+            //  Fixed: was closing connection BEFORE reading — now read first, then auto close
             using (SQLiteConnection con = new SQLiteConnection(connectionString))
             {
                 con.Open();
@@ -58,12 +58,12 @@ namespace Smart_Library_Management_System
                     {
                         if (dr.Read())
                         {
-                            // ✅ Show book title if you have a label for it
+                            //  Show book title if you have a label for it
                             // lblBookTitle.Text = dr["BookTitle"].ToString();
                         }
                     }
                 }
-            } // ✅ connection auto closed AFTER reading
+            } //  connection auto closed AFTER reading
         }
 
         private void btnIssueBook_Click(object sender, EventArgs e)
@@ -75,7 +75,7 @@ namespace Smart_Library_Management_System
                 return;
             }
 
-            // ✅ Clean using block — no manual open/close needed
+            // Clean using block — no manual open/close needed
             using (SQLiteConnection con = new SQLiteConnection(connectionString))
             {
                 con.Open();
@@ -96,7 +96,7 @@ namespace Smart_Library_Management_System
                         MessageBox.Show("Book Issued Successfully!", "Success",
                             MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                        // ✅ Clear fields after success
+                        // Clear fields after success
                         txtStudentName.Clear();
                         cmbBookID.SelectedIndex = -1;
                     }
@@ -105,18 +105,20 @@ namespace Smart_Library_Management_System
                         MessageBox.Show("Error: " + ex.Message, "Database Error",
                             MessageBoxButtons.OK, MessageBoxIcon.Error);
                     }
-                } // ✅ command auto closed
-            } // ✅ connection auto closed
+                } // command auto closed
+            } // connection auto closed
         }
 
         private void btnClear_Click(object sender, EventArgs e)
         {
+            //CLear fields
             txtStudentName.Clear();
             cmbBookID.SelectedIndex = -1;
         }
 
         private void btnBack_Click(object sender, EventArgs e)
         {
+            //Close the form
             this.Close();
         }
 
